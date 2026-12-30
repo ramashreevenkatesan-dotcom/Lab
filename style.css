@@ -1,0 +1,716 @@
+/* =====================================
+   LABTRACK - MAIN STYLESHEET
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background: #f1f5f9;
+    color: #1e293b;
+    min-height: 100vh;
+}
+
+.hidden {
+    display: none !important;
+}
+
+
+/* =====================================
+   LOGIN PAGE
+===================================== */
+
+.login-screen {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: linear-gradient(135deg, #0f172a, #1e40af);
+}
+
+.login-box {
+    background: #ffffff;
+    width: 100%;
+    max-width: 420px;
+    padding: 40px 35px;
+    border-radius: 16px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+    text-align: center;
+}
+
+.login-box h1 {
+    font-size: 34px;
+    color: #2563eb;
+    margin-bottom: 8px;
+}
+
+.login-box > p {
+    color: #64748b;
+    margin-bottom: 25px;
+    font-size: 14px;
+}
+
+.login-box form {
+    text-align: left;
+}
+
+.login-box label {
+    display: block;
+    font-weight: 600;
+    margin: 15px 0 7px;
+    color: #334155;
+}
+
+.login-box input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+}
+
+.login-box input:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.password-rules {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    padding: 15px;
+    margin: 18px 0;
+    border-radius: 8px;
+}
+
+.password-rules h4 {
+    color: #1d4ed8;
+    margin-bottom: 9px;
+}
+
+.password-rules p {
+    color: #475569;
+    font-size: 12px;
+    margin: 6px 0;
+}
+
+.login-box button {
+    width: 100%;
+    padding: 13px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login-box button:hover {
+    background: #1d4ed8;
+}
+
+#loginMessage {
+    color: #dc2626;
+    font-size: 13px;
+    margin-top: 12px;
+    text-align: center;
+}
+
+
+/* =====================================
+   SIDEBAR
+===================================== */
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 245px;
+    height: 100vh;
+    background: #0f172a;
+    color: white;
+    padding: 25px 16px;
+    display: flex;
+    flex-direction: column;
+    z-index: 10;
+    overflow-y: auto;
+}
+
+.sidebar h2 {
+    color: #38bdf8;
+    font-size: 27px;
+    margin-bottom: 5px;
+}
+
+.sidebar > p {
+    color: #94a3b8;
+    font-size: 13px;
+    margin-bottom: 30px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.sidebar nav button {
+    width: 100%;
+    text-align: left;
+    padding: 13px 14px;
+    background: transparent;
+    color: #cbd5e1;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.sidebar nav button:hover {
+    background: #1e293b;
+    color: #38bdf8;
+}
+
+.logout {
+    width: 100%;
+    margin-top: auto;
+    padding: 12px;
+    background: #dc2626;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.logout:hover {
+    background: #b91c1c;
+}
+
+
+/* =====================================
+   MAIN CONTENT
+===================================== */
+
+.main-content {
+    margin-left: 245px;
+    padding: 30px;
+    min-height: 100vh;
+}
+
+header {
+    background: white;
+    padding: 23px 25px;
+    border-radius: 12px;
+    margin-bottom: 30px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+header h1 {
+    font-size: 25px;
+    color: #0f172a;
+}
+
+header p {
+    margin-top: 8px;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.section {
+    margin-bottom: 35px;
+}
+
+.section h2 {
+    font-size: 23px;
+    margin-bottom: 10px;
+    color: #0f172a;
+}
+
+.section > p {
+    color: #64748b;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+.section h3 {
+    margin: 22px 0 14px;
+    color: #334155;
+}
+
+
+/* =====================================
+   DASHBOARD CARDS
+===================================== */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    margin: 25px 0 35px;
+}
+
+.card {
+    background: white;
+    padding: 23px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.card h3 {
+    font-size: 14px;
+    color: #64748b;
+    margin: 0;
+}
+
+.card h1 {
+    font-size: 32px;
+    color: #2563eb;
+    margin: 15px 0 8px;
+}
+
+.card p {
+    color: #94a3b8;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+
+/* =====================================
+   STOCK GUIDE
+===================================== */
+
+.stock-guide {
+    margin-top: 35px;
+}
+
+.stock-guide h2 {
+    margin-bottom: 18px;
+}
+
+.guide-card {
+    background: white;
+    padding: 20px;
+    margin: 13px 0;
+    border-left: 5px solid #2563eb;
+    border-radius: 9px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+}
+
+.guide-card h3 {
+    margin: 0 0 9px;
+    font-size: 16px;
+    color: #2563eb;
+}
+
+.guide-card p {
+    color: #64748b;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+
+/* =====================================
+   ALERT SECTION
+===================================== */
+
+.alert-section {
+    margin-top: 30px;
+}
+
+#alerts {
+    background: white;
+    padding: 18px;
+    margin-top: 15px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+}
+
+.alert {
+    background: #fef3c7;
+    color: #92400e;
+    padding: 12px;
+    margin: 9px 0;
+    border-radius: 7px;
+    font-size: 14px;
+}
+
+
+/* =====================================
+   FORMS
+===================================== */
+
+form:not(.login-box form) {
+    background: white;
+    padding: 25px;
+    max-width: 700px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+}
+
+form label {
+    display: block;
+    margin: 15px 0 7px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #334155;
+}
+
+form input,
+form select {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    margin-bottom: 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    background: white;
+    outline: none;
+    font-size: 14px;
+}
+
+form input:focus,
+form select:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.08);
+}
+
+form input[readonly] {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+form button {
+    background: #2563eb;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+form button:hover {
+    background: #1d4ed8;
+}
+
+
+/* =====================================
+   GENERAL BUTTONS
+===================================== */
+
+button {
+    transition: background 0.2s ease;
+}
+
+.qr-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.qr-controls button {
+    background: #2563eb;
+    color: white;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.qr-controls button:nth-child(2) {
+    background: #64748b;
+}
+
+
+/* =====================================
+   SEARCH BOX
+===================================== */
+
+#searchInput {
+    width: 100%;
+    max-width: 450px;
+    padding: 13px;
+    margin: 15px 0;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    outline: none;
+    font-size: 14px;
+}
+
+#searchInput:focus {
+    border-color: #2563eb;
+}
+
+
+/* =====================================
+   INVENTORY TABLE
+===================================== */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    background: white;
+    border-radius: 10px;
+    margin-top: 15px;
+    border: 1px solid #e2e8f0;
+}
+
+table {
+    width: 100%;
+    min-width: 750px;
+    border-collapse: collapse;
+}
+
+th {
+    background: #e2e8f0;
+    color: #334155;
+    font-size: 13px;
+    padding: 15px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+td {
+    padding: 14px;
+    font-size: 13px;
+    color: #475569;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+tr:hover td {
+    background: #f8fafc;
+}
+
+td button {
+    padding: 7px 10px;
+    margin: 3px;
+    border: none;
+    border-radius: 5px;
+    background: #2563eb;
+    color: white;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+td button:hover {
+    background: #1d4ed8;
+}
+
+
+/* =====================================
+   QR SCANNER
+===================================== */
+
+#reader {
+    width: 100%;
+    max-width: 420px;
+    margin: 20px 0;
+    background: white;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+#scanResult {
+    background: white;
+    padding: 22px;
+    margin-top: 20px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    max-width: 600px;
+    line-height: 1.8;
+}
+
+#scanResult h3 {
+    color: #2563eb;
+    margin-top: 0;
+}
+
+#scanResult button {
+    margin-top: 15px;
+    padding: 10px 15px;
+    background: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+}
+
+
+/* =====================================
+   ISSUE / RETURN
+===================================== */
+
+#issueSection h3 {
+    margin-top: 30px;
+    margin-bottom: 15px;
+}
+
+
+/* =====================================
+   HISTORY
+===================================== */
+
+#historyList {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    line-height: 2;
+}
+
+#historyList hr {
+    border: none;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+
+/* =====================================
+   DAMAGE REPORT
+===================================== */
+
+#damageList {
+    background: white;
+    padding: 20px;
+    margin-top: 15px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    line-height: 1.7;
+}
+
+#damageList hr {
+    border: none;
+    border-bottom: 1px solid #e2e8f0;
+    margin: 12px 0;
+}
+
+
+/* =====================================
+   REPORTS
+===================================== */
+
+.report-card {
+    background: white;
+    max-width: 600px;
+    padding: 25px;
+    margin-top: 20px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+}
+
+.report-card h3 {
+    margin-top: 0;
+}
+
+.report-card p {
+    color: #64748b;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.report-card button {
+    background: #2563eb;
+    color: white;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+
+/* =====================================
+   FOOTER
+===================================== */
+
+footer {
+    margin-top: 50px;
+    padding: 20px;
+    text-align: center;
+    color: #94a3b8;
+    font-size: 13px;
+    border-top: 1px solid #e2e8f0;
+}
+
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media screen and (max-width: 1100px) {
+
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media screen and (max-width: 768px) {
+
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+    }
+
+    .sidebar nav {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 5px;
+    }
+
+    .logout {
+        margin-top: 20px;
+    }
+
+    .main-content {
+        margin-left: 0;
+        padding: 18px;
+    }
+
+    header h1 {
+        font-size: 21px;
+    }
+
+}
+
+@media screen and (max-width: 480px) {
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .login-box {
+        padding: 28px 20px;
+    }
+
+    .sidebar nav {
+        grid-template-columns: 1fr;
+    }
+
+    .main-content {
+        padding: 14px;
+    }
+
+    .guide-card {
+        padding: 15px;
+    }
+
+}

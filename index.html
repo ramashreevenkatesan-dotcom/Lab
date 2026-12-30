@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>LabTrack | Laboratory Inventory Management</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- QR Code Generator -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <!-- QR Code Scanner -->
+    <script src="https://unpkg.com/html5-qrcode"></script>
+</head>
+
+<body>
+
+<!-- ================= LOGIN PAGE ================= -->
+
+<section id="loginScreen" class="login-screen">
+
+    <div class="login-box">
+
+        <h1>LabTrack</h1>
+
+        <p>Laboratory Inventory Management System</p>
+
+        <form id="loginForm">
+
+            <label for="username">Email Address</label>
+
+            <input
+                type="email"
+                id="username"
+                placeholder="Enter your email address"
+                required
+            >
+
+            <label for="password">Password</label>
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Enter your password"
+                minlength="8"
+                required
+            >
+
+            <div class="password-rules">
+
+                <h4>Password Criteria</h4>
+
+                <p>✓ Minimum 8 characters</p>
+
+                <p>✓ At least one uppercase letter</p>
+
+                <p>✓ At least one lowercase letter</p>
+
+                <p>✓ At least one number</p>
+
+                <p>✓ At least one special character</p>
+
+            </div>
+
+            <button type="submit">Login</button>
+
+            <p id="loginMessage"></p>
+
+        </form>
+
+    </div>
+
+</section>
+
+
+<!-- ================= MAIN APPLICATION ================= -->
+
+<div class="app hidden" id="app">
+
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <h2>LabTrack</h2>
+
+        <p>Inventory Management</p>
+
+        <nav>
+
+            <button onclick="showSection('dashboard')">
+                Dashboard
+            </button>
+
+            <button onclick="showSection('addEquipment')">
+                Add Equipment
+            </button>
+
+            <button onclick="showSection('inventory')">
+                Inventory
+            </button>
+
+            <button onclick="showSection('qrSection')">
+                QR Scanner
+            </button>
+
+            <button onclick="showSection('issueSection')">
+                Issue / Return
+            </button>
+
+            <button onclick="showSection('historySection')">
+                Equipment History
+            </button>
+
+            <button onclick="showSection('damageSection')">
+                Damage Report
+            </button>
+
+            <button onclick="showSection('reportSection')">
+                Reports
+            </button>
+
+        </nav>
+
+        <button class="logout" onclick="logout()">
+            Logout
+        </button>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+
+        <!-- TOP HEADER -->
+
+        <header>
+
+            <div>
+
+                <h1>Laboratory Inventory Dashboard</h1>
+
+                <p>
+                    Manage laboratory equipment, stock and availability.
+                </p>
+
+            </div>
+
+        </header>
+
+
+        <!-- ================= DASHBOARD ================= -->
+
+        <section id="dashboard" class="section">
+
+            <h2>Dashboard Overview</h2>
+
+            <p>Current laboratory inventory status</p>
+
+
+            <!-- DASHBOARD CARDS -->
+
+            <div class="cards">
+
+                <div class="card">
+
+                    <h3>Total Equipment</h3>
+
+                    <h1 id="totalCount">0</h1>
+
+                    <p>Total quantity of all equipment</p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <h3>Available Stock</h3>
+
+                    <h1 id="availableCount">0</h1>
+
+                    <p>Equipment currently available</p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <h3>Low Stock</h3>
+
+                    <h1 id="lowCount">0</h1>
+
+                    <p>Equipment with only 1–5 items available</p>
+
+                </div>
+
+
+                <div class="card">
+
+                    <h3>Out of Stock</h3>
+
+                    <h1 id="outCount">0</h1>
+
+                    <p>Equipment with zero available quantity</p>
+
+                </div>
+
+            </div>
+
+
+            <!-- STOCK EXPLANATION -->
+
+            <div class="stock-guide">
+
+                <h2>Understanding Stock Status</h2>
+
+
+                <div class="guide-card">
+
+                    <h3>Available Stock</h3>
+
+                    <p>
+                        When more than 5 items are available,
+                        the equipment is considered sufficiently stocked.
+                        It can be issued for laboratory use.
+                    </p>
+
+                </div>
+
+
+                <div class="guide-card">
+
+                    <h3>Low Stock</h3>
+
+                    <p>
+                        When only 1 to 5 items are available,
+                        the equipment is considered low in stock.
+                        New stock should be arranged.
+                    </p>
+
+                </div>
+
+
+                <div class="guide-card">
+
+                    <h3>Out of Stock</h3>
+
+                    <p>
+                        When available quantity becomes zero,
+                        the equipment is out of stock.
+                        No items are currently available for issue.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- ALERTS -->
+
+            <div class="alert-section">
+
+                <h2>Stock Alerts</h2>
+
+                <div id="alerts">
+
+                    No stock alerts.
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= ADD EQUIPMENT ================= -->
+
+        <section id="addEquipment" class="section hidden">
+
+            <h2>Add New Equipment</h2>
+
+            <p>Enter the equipment details below.</p>
+
+
+            <form id="equipmentForm">
+
+                <input
+                    type="hidden"
+                    id="editId"
+                >
+
+
+                <label for="equipmentName">
+                    Equipment Name
+                </label>
+
+                <select id="equipmentName" required>
+
+                    <option value="">
+                        Select Equipment
+                    </option>
+
+                    <option value="Microscope">
+                        Microscope
+                    </option>
+
+                    <option value="Computer">
+                        Computer
+                    </option>
+
+                    <option value="Keyboard">
+                        Keyboard
+                    </option>
+
+                    <option value="Mouse">
+                        Mouse
+                    </option>
+
+                    <option value="Printer">
+                        Printer
+                    </option>
+
+                    <option value="Projector">
+                        Projector
+                    </option>
+
+                    <option value="Multimeter">
+                        Multimeter
+                    </option>
+
+                    <option value="Oscilloscope">
+                        Oscilloscope
+                    </option>
+
+                    <option value="Soldering Iron">
+                        Soldering Iron
+                    </option>
+
+                    <option value="Breadboard">
+                        Breadboard
+                    </option>
+
+                </select>
+
+
+                <label for="category">
+                    Equipment Category
+                </label>
+
+                <input
+                    type="text"
+                    id="category"
+                    placeholder="Category will appear automatically"
+                    readonly
+                    required
+                >
+
+
+                <label for="quantity">
+                    Total Quantity
+                </label>
+
+                <input
+                    type="number"
+                    id="quantity"
+                    min="0"
+                    placeholder="Enter total quantity"
+                    required
+                >
+
+
+                <label for="labName">
+                    Laboratory Name
+                </label>
+
+                <select id="labName" required>
+
+                    <option value="">
+                        Select Laboratory
+                    </option>
+
+                    <option value="Computer Lab">
+                        Computer Lab
+                    </option>
+
+                    <option value="Physics Lab">
+                        Physics Lab
+                    </option>
+
+                    <option value="Chemistry Lab">
+                        Chemistry Lab
+                    </option>
+
+                    <option value="Electronics Lab">
+                        Electronics Lab
+                    </option>
+
+                    <option value="Electrical Lab">
+                        Electrical Lab
+                    </option>
+
+                    <option value="Biology Lab">
+                        Biology Lab
+                    </option>
+
+                    <option value="Mechanical Lab">
+                        Mechanical Lab
+                    </option>
+
+                </select>
+
+
+                <button type="submit">
+                    Save Equipment
+                </button>
+
+            </form>
+
+        </section>
+
+
+
+        <!-- ================= INVENTORY ================= -->
+
+        <section id="inventory" class="section hidden">
+
+            <h2>Equipment Inventory</h2>
+
+            <p>View and manage all laboratory equipment.</p>
+
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search equipment by name, category or lab..."
+                oninput="displayInventory()"
+            >
+
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Equipment Name</th>
+
+                            <th>Category</th>
+
+                            <th>Laboratory</th>
+
+                            <th>Total Stock</th>
+
+                            <th>Available</th>
+
+                            <th>Issued</th>
+
+                            <th>Status</th>
+
+                            <th>Actions</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="inventoryTable">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= QR SCANNER ================= -->
+
+        <section id="qrSection" class="section hidden">
+
+            <h2>QR Code Scanner</h2>
+
+            <p>
+                Scan the QR code attached to laboratory equipment
+                to view its stock details.
+            </p>
+
+
+            <div class="qr-controls">
+
+                <button onclick="startScanner()">
+                    Start Camera
+                </button>
+
+                <button onclick="stopScanner()">
+                    Stop Camera
+                </button>
+
+            </div>
+
+
+            <div id="reader">
+
+            </div>
+
+
+            <div id="scanResult">
+
+                <p>
+                    Scan an equipment QR code to view its details.
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= ISSUE / RETURN ================= -->
+
+        <section id="issueSection" class="section hidden">
+
+            <h2>Equipment Issue / Return</h2>
+
+            <p>
+                Record equipment issued to students or staff
+                and manage returns.
+            </p>
+
+
+            <h3>Issue Equipment</h3>
+
+
+            <form id="issueForm">
+
+
+                <label for="issueEquipment">
+                    Equipment Name
+                </label>
+
+                <select id="issueEquipment" required>
+
+                    <option value="">
+                        Select Equipment
+                    </option>
+
+                </select>
+
+
+                <label for="borrower">
+                    Student / Staff Name
+                </label>
+
+                <input
+                    type="text"
+                    id="borrower"
+                    placeholder="Enter borrower name"
+                    required
+                >
+
+
+                <label for="issueQuantity">
+                    Quantity
+                </label>
+
+                <input
+                    type="number"
+                    id="issueQuantity"
+                    min="1"
+                    value="1"
+                    required
+                >
+
+
+                <button type="submit">
+                    Issue Equipment
+                </button>
+
+            </form>
+
+
+            <h3>Issued Equipment</h3>
+
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Equipment</th>
+
+                            <th>Borrower Name</th>
+
+                            <th>Quantity</th>
+
+                            <th>Action</th>
+
+                        </tr>
+
+                    </thead>
+
+
+                    <tbody id="issuedTable">
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= HISTORY ================= -->
+
+        <section id="historySection" class="section hidden">
+
+            <h2>Equipment History</h2>
+
+            <p>
+                View previous equipment issue and return activities.
+            </p>
+
+
+            <div id="historyList">
+
+                No history available.
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= DAMAGE REPORT ================= -->
+
+        <section id="damageSection" class="section hidden">
+
+            <h2>Equipment Damage Report</h2>
+
+            <p>
+                Report damaged or non-working laboratory equipment.
+            </p>
+
+
+            <form id="damageForm">
+
+
+                <label for="damageEquipment">
+                    Equipment Name
+                </label>
+
+                <select id="damageEquipment" required>
+
+                    <option value="">
+                        Select Equipment
+                    </option>
+
+                </select>
+
+
+                <label for="damageDescription">
+                    Damage Description
+                </label>
+
+                <input
+                    type="text"
+                    id="damageDescription"
+                    placeholder="Describe the equipment problem"
+                    required
+                >
+
+
+                <button type="submit">
+                    Submit Damage Report
+                </button>
+
+            </form>
+
+
+            <h3>Reported Damages</h3>
+
+
+            <div id="damageList">
+
+                No damage reports available.
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= REPORTS ================= -->
+
+        <section id="reportSection" class="section hidden">
+
+            <h2>Inventory Reports</h2>
+
+            <p>
+                Download the current equipment inventory report.
+            </p>
+
+
+            <div class="report-card">
+
+                <h3>Equipment Stock Report</h3>
+
+                <p>
+                    Includes equipment name, category,
+                    laboratory, total stock, available stock
+                    and issued stock.
+                </p>
+
+
+                <button onclick="downloadReport()">
+                    Download CSV Report
+                </button>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- FOOTER -->
+
+        <footer>
+
+            <p>
+                © 2026 LabTrack |
+                Laboratory Inventory Management System
+            </p>
+
+        </footer>
+
+
+    </main>
+
+</div>
+
+
+<!-- JavaScript -->
+<script src="script.js"></script>
+
+</body>
+
+</html>
